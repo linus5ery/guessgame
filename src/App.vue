@@ -24,9 +24,12 @@ const games = [
   {
     id: 'gtw', name: 'Guess Translate Word', logo: gtwLogo, theme: 'gtw',
     tagline: 'Hello, 你好, apa khabar.',
-    blurb: 'See a word in another language and guess what it means. Available in 13 languages including English, Chinese, Bahasa Malaysia, Hindi, Urdu, Korean, Japanese, Indonesian, Thai, German, French, Spanish and Bengali.',
+    blurb: 'See a word in another language and guess what it means. Play game modes in English, 中文, Bahasa Melayu, हिन्दी, اردو, 한국어 and 日本語. The app itself is available in 13 languages including English, Chinese, Bahasa Malaysia, Hindi, Urdu, Korean, Japanese, Indonesian, Thai, German, French, Spanish and Bengali.',
     features: ['Short rounds that fit a coffee break', 'Hints show the language and how to say it', 'Track your streak as you learn'],
-    chips: ['English', 'Chinese', 'Bahasa Malaysia', 'Hindi', 'Urdu', 'Korean', 'Japanese', 'Indonesian', 'Thai', 'German', 'French', 'Spanish', 'Bengali'],
+    chipsLabel: 'Game modes',
+    chips: ['English', '中文', 'Bahasa Melayu', 'हिन्दी', 'اردو', '한국어', '日本語'],
+    langsLabel: 'App language (13)',
+    langs: ['English', 'Chinese', 'Bahasa Malaysia', 'Hindi', 'Urdu', 'Korean', 'Japanese', 'Indonesian', 'Thai', 'German', 'French', 'Spanish', 'Bengali'],
     preview: [],
   },
   {
@@ -99,7 +102,12 @@ const steps = [
             <span class="tag">{{ g.tagline }}</span>
             <h3>{{ g.name }}</h3>
             <p>{{ g.blurb }}</p>
+            <div v-if="g.chipsLabel" class="chip-label">{{ g.chipsLabel }}</div>
             <div class="chips"><span v-for="c in g.chips" :key="c">{{ c }}</span></div>
+            <template v-if="g.langs">
+              <div class="chip-label">{{ g.langsLabel }}</div>
+              <div class="chips alt"><span v-for="c in g.langs" :key="c">{{ c }}</span></div>
+            </template>
             <ul><li v-for="f in g.features" :key="f">{{ f }}</li></ul>
             <PlayBadge :href="play(g.id)" :label="'Download ' + g.name + ' from Play Store'" />
           </div>
@@ -190,6 +198,8 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
 .game-copy p { color: #4a4360; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips span { background: #fff; color: var(--accent); font-size: .8rem; font-weight: 600; padding: 4px 12px; border-radius: 99px; }
+.chip-label { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: -6px; }
+.chips.alt span { background: transparent; border: 1px solid var(--accent); }
 .game-copy ul { list-style: none; display: grid; gap: 6px; margin-bottom: 6px; }
 .game-copy li::before { content: "✓"; color: var(--accent); font-weight: 700; margin-right: 8px; }
 

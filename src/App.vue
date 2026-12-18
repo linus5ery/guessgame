@@ -28,8 +28,6 @@ const games = [
     features: ['Short rounds that fit a coffee break', 'Hints show the language and how to say it', 'Track your streak as you learn'],
     chipsLabel: 'Game modes',
     chips: ['English', '中文', 'Bahasa Melayu', 'हिन्दी', 'اردو', '한국어', '日本語'],
-    langsLabel: 'App language (13)',
-    langs: ['English', 'Chinese', 'Bahasa Malaysia', 'Hindi', 'Urdu', 'Korean', 'Japanese', 'Indonesian', 'Thai', 'German', 'French', 'Spanish', 'Bengali'],
     preview: [],
   },
   {
@@ -37,6 +35,7 @@ const games = [
     tagline: 'Broccoli or donut?',
     blurb: 'Two foods appear and you pick the better one: healthier, more delicious or more energy. Learn what is on your plate.',
     features: ['Three modes with hundreds of levels', 'Green is correct, red is wrong', 'Climb the leaderboard and play offline'],
+    chipsLabel: 'Game modes',
     chips: ['Healthy', 'Delicious', 'Energy'],
     preview: [{ n: 'Broccoli', i: broccoli }, { n: 'Donut', i: donut }, { n: 'Banana', i: banana }, { n: 'Pasta', i: pasta }],
   },
@@ -45,9 +44,17 @@ const games = [
     tagline: 'Lion or cat?',
     blurb: 'Two animals appear and you pick the better one: stronger, bigger or longer-lived. Learn fun animal facts as you play.',
     features: ['Three modes with hundreds of levels', 'Green is correct, red is wrong', 'Climb the leaderboard and play offline'],
+    chipsLabel: 'Game modes',
     chips: ['Strong', 'Size', 'Age'],
     preview: [{ n: 'Lion', i: lion }, { n: 'Whale', i: whale }, { n: 'Elephant', i: elephant }, { n: 'Tortoise', i: tortoise }],
   },
+]
+const appLanguages = [
+  { native: 'English', en: 'English' }, { native: '中文', en: 'Chinese' }, { native: 'Bahasa Malaysia', en: 'Malay' },
+  { native: 'हिन्दी', en: 'Hindi' }, { native: 'اردو', en: 'Urdu' }, { native: '한국어', en: 'Korean' },
+  { native: '日本語', en: 'Japanese' }, { native: 'Bahasa Indonesia', en: 'Indonesian' }, { native: 'ไทย', en: 'Thai' },
+  { native: 'Deutsch', en: 'German' }, { native: 'Français', en: 'French' }, { native: 'Español', en: 'Spanish' },
+  { native: 'বাংলা', en: 'Bengali' },
 ]
 const steps = [
   { t: 'See the pair', d: 'Four words, two foods or two animals appear on screen.' },
@@ -104,14 +111,24 @@ const steps = [
             <p>{{ g.blurb }}</p>
             <div v-if="g.chipsLabel" class="chip-label">{{ g.chipsLabel }}</div>
             <div class="chips"><span v-for="c in g.chips" :key="c">{{ c }}</span></div>
-            <template v-if="g.langs">
-              <div class="chip-label">{{ g.langsLabel }}</div>
-              <div class="chips alt"><span v-for="c in g.langs" :key="c">{{ c }}</span></div>
-            </template>
             <ul><li v-for="f in g.features" :key="f">{{ f }}</li></ul>
             <PlayBadge :href="play(g.id)" :label="'Download ' + g.name + ' from Play Store'" />
           </div>
         </article>
+      </div>
+    </section>
+
+    <section id="languages" class="langs">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">13 app languages</span>
+          <h2>Play in your own language</h2>
+          <p>Guess Translate Word, Guess Better Food and Guess Better Animal are all available in 13 languages. Switch the app language anytime and every game follows.</p>
+        </div>
+        <ul class="lang-grid">
+          <li v-for="l in appLanguages" :key="l.en"><b>{{ l.native }}</b><small>{{ l.en }}</small></li>
+        </ul>
+        <div class="lang-apps"><img v-for="g in games" :key="g.id" :src="g.logo" :alt="g.name" :title="g.name" /></div>
       </div>
     </section>
 
@@ -199,10 +216,18 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips span { background: #fff; color: var(--accent); font-size: .8rem; font-weight: 600; padding: 4px 12px; border-radius: 99px; }
 .chip-label { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: -6px; }
-.chips.alt span { background: transparent; border: 1px solid var(--accent); }
 .game-copy ul { list-style: none; display: grid; gap: 6px; margin-bottom: 6px; }
 .game-copy li::before { content: "✓"; color: var(--accent); font-weight: 700; margin-right: 8px; }
 
+.langs { padding: 72px 0; background: linear-gradient(180deg, var(--bg), #f1e8fb); }
+.langs .head p { max-width: 620px; margin: 4px auto 0; color: var(--muted); }
+.lang-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.lang-grid li { background: #fff; border: 1px solid #eee8f7; border-radius: 18px; padding: 16px 12px; text-align: center; display: grid; gap: 2px; transition: transform .2s, box-shadow .2s; }
+.lang-grid li:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(60,20,100,.12); }
+.lang-grid b { font-size: 1.1rem; color: var(--purple); }
+.lang-grid small { color: var(--muted); font-size: .8rem; }
+.lang-apps { display: flex; justify-content: center; gap: 14px; margin-top: 36px; }
+.lang-apps img { width: 56px; border-radius: 22%; box-shadow: 0 8px 18px rgba(60,20,100,.2); }
 .how { padding: 72px 0; background: #fff; }
 .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .steps li { padding: 28px; border-radius: var(--radius); background: var(--bg); border: 1px solid #eee8f7; display: grid; gap: 8px; }

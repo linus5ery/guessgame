@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Guess Series">
+  <rect width="512" height="512" rx="112" fill="#1d1530"/>
+  <path d="M256 256 L256 46 A210 210 0 0 1 437.9 361 Z" fill="#a73cdc"/>
+  <path d="M256 256 L437.9 361 A210 210 0 0 1 74.1 361 Z" fill="#ff9f5a"/>
+  <path d="M256 256 L74.1 361 A210 210 0 0 1 256 46 Z" fill="#4fb3f6"/>
+  <g fill="none" stroke="#1d1530" stroke-width="10" stroke-linecap="round">
+    <path d="M256 256 L256 46 M256 256 L437.9 361 M256 256 L74.1 361"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="54" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M326.7 185.3 A100 100 0 1 0 356 256 L272 256"/>
+  </g>
+</svg>

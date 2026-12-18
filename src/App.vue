@@ -24,7 +24,7 @@ const games = [
   {
     id: 'gtw', name: 'Guess Translate Word', logo: gtwLogo, theme: 'gtw',
     tagline: 'Hello, 你好, apa khabar.',
-    blurb: 'See a word in another language and guess what it means. Play game modes in English, 中文, Bahasa Melayu, हिन्दी, اردو, 한국어 and 日本語. The app itself is available in 13 languages including English, Chinese, Bahasa Malaysia, Hindi, Urdu, Korean, Japanese, Indonesian, Thai, German, French, Spanish and Bengali.',
+    blurb: 'See a word in another language and guess what it means. Pick the right meaning from a few choices and build up the everyday words you will actually use, from greetings to food and family.',
     features: ['Short rounds that fit a coffee break', 'Hints show the language and how to say it', 'Track your streak as you learn'],
     chipsLabel: 'Game modes',
     chips: ['English', '中文', 'Bahasa Melayu', 'हिन्दी', 'اردو', '한국어', '日本語'],

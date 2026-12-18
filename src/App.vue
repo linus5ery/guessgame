@@ -24,9 +24,9 @@ const games = [
   {
     id: 'gtw', name: 'Guess Translate Word', logo: gtwLogo, theme: 'gtw',
     tagline: 'Hello, 你好, apa khabar.',
-    blurb: 'See a word in another language and guess what it means. Learn everyday English, Chinese and Malay words one guess at a time.',
+    blurb: 'See a word in another language and guess what it means. Available in 13 languages including English, Chinese, Bahasa Malaysia, Hindi, Urdu, Korean, Japanese, Indonesian, Thai, German, French, Spanish and Bengali.',
     features: ['Short rounds that fit a coffee break', 'Hints show the language and how to say it', 'Track your streak as you learn'],
-    chips: ['English', '中文', 'Bahasa Melayu'],
+    chips: ['English', 'Chinese', 'Bahasa Malaysia', 'Hindi', 'Urdu', 'Korean', 'Japanese', 'Indonesian', 'Thai', 'German', 'French', 'Spanish', 'Bengali'],
     preview: [],
   },
   {

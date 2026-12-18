@@ -47,7 +47,7 @@ const games = [
   },
 ]
 const steps = [
-  { t: 'See the pair', d: 'Two words, foods or animals appear on screen.' },
+  { t: 'See the pair', d: 'Four words, two foods or two animals appear on screen.' },
   { t: 'Make your guess', d: 'Tap the one you think is right before the round ends.' },
   { t: 'Learn and climb', d: 'Get instant feedback, build streaks and top the leaderboard.' },
 ]

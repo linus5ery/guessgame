@@ -10,6 +10,8 @@ export default defineConfig({
       '/guess-translate-word/',
       '/guess-better-food/',
       '/guess-better-animal/',
+      '/privacy-policy/',
+      '/terms-and-conditions/',
     ],
   },
 })

@@ -33,6 +33,10 @@ onMounted(() => { if (route.path === '/') showSplash.value = true })
         <span>Created by</span>
         <img :src="authorLogo" alt="Linus Liew" />
       </a>
+      <nav class="legal-links" aria-label="Legal">
+        <RouterLink to="/privacy-policy/">Privacy Policy</RouterLink>
+        <RouterLink to="/terms-and-conditions/">Terms and Conditions</RouterLink>
+      </nav>
       <p>&copy; {{ year }} Linus Liew. All rights reserved.</p>
     </div>
   </footer>
@@ -49,6 +53,9 @@ nav a:hover { color: var(--purple); }
 
 .footer { background: #0d0b14; color: #cfc8e0; padding: 36px 0; }
 .foot-in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.legal-links { flex-wrap: wrap; justify-content: center; }
+.legal-links a { color: inherit; font-size: .9rem; }
+.legal-links a:hover { color: #fff; text-decoration: underline; }
 .by { display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: .9rem; }
 .by img { width: 56px; height: 56px; border-radius: 12px; }
 .by:hover img { transform: scale(1.06); }
